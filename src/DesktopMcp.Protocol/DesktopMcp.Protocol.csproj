@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Shared by the bridge (inside the desktop app) and the MCP server, so both sides speak the same protocol. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>DesktopMcp.Protocol</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>DesktopMcp.Protocol</PackageId>
+    <Description>The wire format shared by DesktopMcp.Bridge (inside a desktop app) and the desktop-mcp server: requests, answers, error codes, operation descriptions and the connection file.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

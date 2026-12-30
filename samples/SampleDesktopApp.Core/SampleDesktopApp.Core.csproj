@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The sample app's data and bridge operations, with no UI code, so they can be unit-tested. The WPF project supplies the UI pieces (IUiThread, IConfirmation). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SampleDesktopApp</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DesktopMcp.Bridge.DependencyInjection\DesktopMcp.Bridge.DependencyInjection.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DesktopMcp.Tests" />
+  </ItemGroup>
+
+</Project>

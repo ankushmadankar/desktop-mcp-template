@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DesktopMcp.Protocol/DesktopMcp.Protocol.csproj" />
+    <Project Path="src/DesktopMcp.Bridge/DesktopMcp.Bridge.csproj" />
+    <Project Path="src/DesktopMcp.Bridge.DependencyInjection/DesktopMcp.Bridge.DependencyInjection.csproj" />
+    <Project Path="src/DesktopMcp.Server/DesktopMcp.Server.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/SampleDesktopApp.Core/SampleDesktopApp.Core.csproj" />
+    <Project Path="samples/SampleDesktopApp/SampleDesktopApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DesktopMcp.Tests/DesktopMcp.Tests.csproj" />
+  </Folder>
+</Solution>

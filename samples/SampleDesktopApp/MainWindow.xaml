@@ -1,0 +1,72 @@
+<Window
+    x:Class="SampleDesktopApp.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Sample desktop app (MCP template)"
+    Width="680"
+    Height="420">
+    <DockPanel Margin="12">
+        <DockPanel Margin="0,0,0,10" DockPanel.Dock="Top">
+            <ToggleButton
+                x:Name="BridgeToggle"
+                VerticalAlignment="Top"
+                DockPanel.Dock="Left"
+                Padding="12,4"
+                AutomationProperties.AutomationId="BridgeToggle"
+                Checked="OnBridgeOn"
+                Content="AI bridge: off"
+                Unchecked="OnBridgeOff" />
+            <TextBlock
+                x:Name="BridgeStatus"
+                Margin="8,0,0,0"
+                VerticalAlignment="Center"
+                AutomationProperties.AutomationId="BridgeStatus"
+                Foreground="Gray"
+                Text="The AI client cannot reach this app until you turn the bridge on."
+                TextWrapping="Wrap" />
+        </DockPanel>
+        <!-- Only the user can turn this on, only while the bridge is on, and it turns off with the bridge. -->
+        <CheckBox
+            x:Name="AutoApproveCheck"
+            Margin="0,0,0,10"
+            AutomationProperties.AutomationId="AutoApproveCheck"
+            Checked="OnAutoApproveOn"
+            Content="Allow AI changes without asking (this session only)"
+            DockPanel.Dock="Top"
+            IsEnabled="False"
+            Unchecked="OnAutoApproveOff" />
+        <TextBlock
+            x:Name="LastChange"
+            Margin="0,0,0,10"
+            AutomationProperties.AutomationId="LastChange"
+            DockPanel.Dock="Bottom"
+            Foreground="DarkOrange"
+            TextWrapping="Wrap" />
+        <DataGrid
+            x:Name="ItemsGrid"
+            AutoGenerateColumns="False"
+            AutomationProperties.AutomationId="ItemsGrid"
+            IsReadOnly="True"
+            SelectionChanged="OnSelectionChanged"
+            SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="50"
+                    Binding="{Binding Id}"
+                    Header="Id" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Title}"
+                    Header="Title" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding Status}"
+                    Header="Status" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding Due}"
+                    Header="Due" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
